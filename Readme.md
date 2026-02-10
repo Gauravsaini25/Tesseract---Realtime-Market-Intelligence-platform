@@ -103,10 +103,3 @@
 
 ---
 
-## 🛡️ License
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 🌌 "Everything is connected."
-*Tesseract - Predicting the future of finance, one node at a time.*
