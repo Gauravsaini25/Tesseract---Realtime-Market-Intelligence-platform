@@ -1,0 +1,64 @@
+[2026-02-10T13:47:13.365Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T13:49:46.373Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T13:51:27.190Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T13:52:26.884Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T16:15:41.764Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: fetch failed
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: fetch failed
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T16:26:02.877Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T16:34:14.602Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T16:36:30.728Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T16:39:09.554Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T17:26:34.421Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T17:46:06.354Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T17:50:12.159Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T17:50:33.423Z] CRITICAL AI ERROR: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Error: All models failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent: [404 Not Found] models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:124:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T18:11:01.587Z] CRITICAL AI ERROR: Invalid JSON from AI
+Error: Invalid JSON from AI
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:155:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T18:13:41.921Z] CRITICAL AI ERROR: Invalid JSON from AI
+Error: Invalid JSON from AI
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:155:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-02-10T18:28:30.033Z] CRITICAL AI ERROR: Invalid JSON from AI
+Error: Invalid JSON from AI
+    at file:///C:/Projects/stock%20market%20prediction%20-%20Copy/server/index.js:155:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
