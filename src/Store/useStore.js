@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { generateMockGraph, propagateShock } from '../Logic/GraphEngine';
+import { analyzeEvent, fetchNodeInfo } from '../Logic/api';
 
 const useStore = create((set, get) => ({
     nodes: {},
@@ -10,6 +11,11 @@ const useStore = create((set, get) => ({
     // Event State
     activeEvent: null,
     affectedNodes: new Set(),
+    isAnalyzingEvent: false,
+
+    // Node info cache (real-time data for hover)
+    nodeInfoCache: {},
+    nodeInfoLoading: {},
 
     // Simulation
     isPlaying: true,
@@ -29,57 +35,130 @@ const useStore = create((set, get) => ({
     },
 
     selectNode: (nodeId) => set({ selectedNode: nodeId }),
-    setHoveredNode: (nodeId) => set({ hoveredNode: nodeId }),
+    setHoveredNode: (nodeId) => {
+        set({ hoveredNode: nodeId });
 
-    triggerEvent: (eventText) => {
+        // Auto-fetch real-time info on hover
+        if (nodeId) {
+            const node = get().nodes[nodeId];
+            if (node && node.symbol) {
+                get().fetchNodeInfoData(node.symbol);
+            }
+        }
+    },
+
+    // ── Fetch Node Info (real-time, cached) ──────────────────────────
+    fetchNodeInfoData: async (symbol) => {
+        const { nodeInfoCache, nodeInfoLoading } = get();
+
+        // Skip if already cached (within 5 minutes) or currently loading
+        const cached = nodeInfoCache[symbol];
+        if (cached && (Date.now() - cached._fetchedAt < 5 * 60 * 1000)) return;
+        if (nodeInfoLoading[symbol]) return;
+
+        set({ nodeInfoLoading: { ...get().nodeInfoLoading, [symbol]: true } });
+
+        try {
+            const info = await fetchNodeInfo(symbol);
+            info._fetchedAt = Date.now();
+            set({
+                nodeInfoCache: { ...get().nodeInfoCache, [symbol]: info },
+                nodeInfoLoading: { ...get().nodeInfoLoading, [symbol]: false },
+            });
+        } catch (e) {
+            console.error(`Failed to fetch node info for ${symbol}:`, e);
+            set({ nodeInfoLoading: { ...get().nodeInfoLoading, [symbol]: false } });
+        }
+    },
+
+    // ── AI-Powered Event Analysis ────────────────────────────────────
+    triggerEvent: async (eventText) => {
         const { nodes, edges } = get();
 
-        // Simple keyword matching for demo
-        let targetId = null;
-        let impact = 0;
-        let description = "Market volatility detected.";
+        set({
+            isAnalyzingEvent: true,
+            activeEvent: {
+                title: eventText,
+                description: 'Analyzing event impact with AI...',
+                timestamp: Date.now(),
+                analysis: null,
+            },
+            affectedNodes: new Set(),
+        });
 
-        const lower = eventText.toLowerCase();
+        // Build stocks list from graph nodes
+        const stocks = Object.values(nodes)
+            .filter(n => n.symbol) // Only nodes with real symbols
+            .map(n => ({
+                symbol: n.symbol,
+                name: n.name,
+                sector: n.sector,
+                type: n.type,
+            }));
 
-        if (lower.includes('oil')) {
-            targetId = 'com_oil';
-            impact = 20.0;
-            description = "Supply chain disruption in energy sector. Crude Oil spikes, impacting energy majors.";
-        }
-        else if (lower.includes('tech')) {
-            targetId = 'sec_tech';
-            impact = 15.0;
-            description = "Breakthrough in AI efficiency. Tech sector surges, reducing costs for adopters.";
-        }
-        else if (lower.includes('nvidia')) {
-            targetId = 'cmp_nvda';
-            impact = 30.0;
-            description = "Earnings beat expectations. NVIDIA leads semiconductor rally.";
-        }
-        else if (lower.includes('crash')) {
-            targetId = 'sec_finance';
-            impact = -50.0;
-            description = "Liquidity crisis fears. Financial sector hit hard, contagion risks high.";
-        }
-        else {
+        try {
+            const analysis = await analyzeEvent(eventText, stocks);
+
+            // Apply shocks based on AI analysis
+            const affected = new Set();
+
+            if (analysis.affectedStocks && analysis.affectedStocks.length > 0) {
+                analysis.affectedStocks.forEach(stock => {
+                    // Find the graph node matching this symbol
+                    const nodeEntry = Object.entries(nodes).find(([_, n]) =>
+                        n.symbol && n.symbol.toUpperCase() === stock.symbol.toUpperCase()
+                    );
+
+                    if (nodeEntry) {
+                        const [nodeId, node] = nodeEntry;
+                        // Apply shock DIRECTLY — don't use propagateShock BFS
+                        // because the AI already analyzed every stock's impact.
+                        // BFS would bleed negative shocks into positive ones.
+                        const magnitude = (stock.impact / 100) * 30;
+                        const signedMagnitude = stock.direction === 'Fall' ? -magnitude : magnitude;
+
+                        node.applyShock(signedMagnitude);
+                        affected.add(nodeId);
+
+                        // Pulse connected edges for visual effect
+                        edges.forEach(edge => {
+                            if (edge.source === nodeId || edge.target === nodeId) {
+                                edge.pulse = 1.0;
+                            }
+                        });
+                    }
+                });
+            }
+
+            set({
+                isAnalyzingEvent: false,
+                activeEvent: {
+                    title: eventText,
+                    description: analysis.summary || 'Analysis complete.',
+                    timestamp: Date.now(),
+                    analysis: analysis,
+                },
+                affectedNodes: affected,
+            });
+
+        } catch (error) {
+            console.error('Event analysis failed:', error);
+            // Fallback to basic behavior
             const keys = Object.keys(nodes);
-            targetId = keys[Math.floor(Math.random() * keys.length)];
-            impact = (Math.random() - 0.5) * 40.0;
-            description = `Unforeseen trading activity on ${nodes[targetId].name}.`;
-        }
-
-        if (targetId) {
+            const targetId = keys[Math.floor(Math.random() * keys.length)];
+            const impact = (Math.random() - 0.5) * 40.0;
             const affected = propagateShock(nodes, edges, targetId, impact);
 
             set({
+                isAnalyzingEvent: false,
                 activeEvent: {
                     title: eventText,
-                    description: description,
-                    timestamp: Date.now()
+                    description: `Analysis failed. Simulated volatility on ${nodes[targetId].name}.`,
+                    timestamp: Date.now(),
+                    analysis: null,
                 },
-                affectedNodes: affected
+                affectedNodes: affected,
             });
-            // No timeout - manual exit only
         }
     },
 
@@ -87,20 +166,14 @@ const useStore = create((set, get) => ({
         // Reset graph state
         const { nodes } = get();
 
-        // Reset nodes to base state (simple reset)
-        // Ideally we would want to smooth lerp back, but for now we snap/drift back
-        // propagateShock adds momentum. 
-        // We can zero out momentum and excessive volatility
-
         Object.values(nodes).forEach(node => {
             if (node.reset) node.reset();
             else {
-                // Fallback if class update didn't propagate hmr
                 node.basePrice = node.originalBasePrice || node.price;
             }
         });
 
-        set({ activeEvent: null, affectedNodes: new Set() });
+        set({ activeEvent: null, affectedNodes: new Set(), isAnalyzingEvent: false });
     },
 
     stepSimulation: (dt) => {
